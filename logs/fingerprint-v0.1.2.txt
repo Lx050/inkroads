@@ -1,0 +1,25 @@
+12-24 19:24:43.196 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.AnimationEvent
+12-24 19:24:43.196 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationClipPlayable
+12-24 19:24:43.196 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationHumanStream
+12-24 19:24:43.196 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationLayerMixerPlayable
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationMixerPlayable
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationMotionXToDeltaPlayable
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationOffsetPlayable
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationPlayableOutput
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationPosePlayable
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationRemoveScalePlayable
+12-24 19:24:43.197 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationScriptPlayable
+12-24 19:24:43.198 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimationStream
+12-24 19:24:43.198 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.AnimatorControllerPlayable
+12-24 19:24:43.198 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.DiscreteEvaluationAttribute
+12-24 19:24:43.198 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.Animations.NotKeyableAttribute
+12-24 19:24:43.198 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.AnimatorStateInfo
+12-24 19:24:43.198 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.AnimatorTransitionInfo
+12-24 19:24:43.199 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.HumanBone
+12-24 19:24:43.199 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.SharedBetweenAnimatorsAttribute
+12-24 19:24:43.199 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.SkeletonBone
+12-24 19:24:43.199 E/Unity   ( 9712): Unable to find type [UnityEngine.AnimationModule.dll]UnityEngine.StateMachineBehaviour
+12-24 19:24:43.200 E/CRASH   ( 9712): signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr --------
+12-24 19:24:43.200 E/CRASH   ( 9712):       #00 pc 000000000093d93c  /data/app/~~BMJNS1cHrMgCe9B2T6Mxaw==/com.maniforld.inkroads-Fhefh-ud9kUa3i3xHwcfjA==/lib/arm64/libil2cpp.so (BuildId: 0ea22d73f30775051f7174e77623e5e1b9882cf4)
+12-24 19:24:43.200 E/CRASH   ( 9712):       #01 pc 000000000093dc68  /data/app/~~BMJNS1cHrMgCe9B2T6Mxaw==/com.maniforld.inkroads-Fhefh-ud9kUa3i3xHwcfjA==/lib/arm64/libil2cpp.so (BuildId: 0ea22d73f30775051f7174e77623e5e1b9882cf4)
+12-24 19:24:43.200 E/CRASH   ( 9712):       #02 pc 0000000000b154d4  /data/app/~~BMJNS1cHrMgCe9B2T6Mxaw==/com.maniforld.inkroads-Fhefh-ud9kUa3i3xHwcfjA==/lib/arm64/libunity.so (BuildId: bd91b6ea47dd25af9c7a684f8dd3dc8d0df996f8)
