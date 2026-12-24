@@ -1,0 +1,108 @@
+{
+  "scope_lock_version": "3",
+  "schema_version": "6.0",
+  "source_text_sha256": "b397fede3b719e0332a9f7104fc8f2e6ea2b07ccb4efc1e462fd33c652c58883",
+  "allowed_changes": [
+    {
+      "id": "ALLOW-DOC-FILES",
+      "category": "rule",
+      "description": "仅撰写 Docs/GDD.md 与 Docs/design-contract.json 及校验器自动产生的 scope-lock 文件",
+      "source_quote": "只可写 Docs/GDD.md 和 Docs/design-contract.json（及其校验器自动产生的 scope-lock 文件）",
+      "fields": [
+        "docs.spec_files"
+      ]
+    },
+    {
+      "id": "ALLOW-HUD-FEEDBACK",
+      "category": "feedback",
+      "description": "HUD 目标、提示、toast 与结算界面的文案与反馈规则",
+      "source_quote": "可计算数值与验收",
+      "fields": [
+        "hud.feedback"
+      ]
+    },
+    {
+      "id": "ALLOW-MISSION-RULE",
+      "category": "rule",
+      "description": "送信、寻卷、巡山计时赛三任务的接取、推进、超时回退与一次性奖励规则",
+      "source_quote": "三任务生命周期",
+      "fields": [
+        "mission.rules"
+      ]
+    },
+    {
+      "id": "ALLOW-SEAL-RESOURCE",
+      "category": "resource",
+      "description": "墨印的来源、单笔数量与调校消耗规则",
+      "source_quote": "墨印资源与车辆调校解锁",
+      "fields": [
+        "resource.ink_seals"
+      ]
+    },
+    {
+      "id": "ALLOW-VEHICLE-TUNING",
+      "category": "parameter",
+      "description": "车辆极速、车况与调校等级参数",
+      "source_quote": "墨印资源与车辆调校解锁",
+      "fields": [
+        "vehicle.tuning"
+      ]
+    },
+    {
+      "id": "ALLOW-WORLD-CONTENT",
+      "category": "content",
+      "description": "6 个探索点、AI 交通与随机路况事件的配置、触发与对象上限",
+      "source_quote": "探索/随机事件",
+      "fields": [
+        "world.discovery_events"
+      ]
+    }
+  ],
+  "forbidden_changes": [
+    {
+      "id": "BAN-ENGINE-DEP",
+      "category": "asset",
+      "description": "不引入 Input System、URP、Addressables、Cinemachine、TextMeshPro 等外部依赖",
+      "source_quote": "不引入 Input System、URP、Addressables、Cinemachine、TextMeshPro 等外部依赖",
+      "fields": [
+        "engine.dependencies"
+      ]
+    },
+    {
+      "id": "BAN-EXTERNAL-ASSET",
+      "category": "asset",
+      "description": "不引入外部模型、贴图、音频素材或付费资源",
+      "source_quote": "无外部模型/付费素材依赖",
+      "fields": [
+        "asset.external_content"
+      ]
+    },
+    {
+      "id": "BAN-NONFEATURE",
+      "category": "rule",
+      "description": "不做战斗、多人联网、真实车辆模拟、无限地图、内购、账号系统",
+      "source_quote": "非目标：战斗、多人、真实车辆模拟、无限地图、内购、账号系统",
+      "fields": [
+        "gameplay.non_features"
+      ]
+    },
+    {
+      "id": "BAN-PROJECT-SETTINGS",
+      "category": "asset",
+      "description": "不修改 ProjectSettings、Packages、Editor、Tests、Tools 与 BUILD/QA 文档",
+      "source_quote": "不要改代码或项目设置",
+      "fields": [
+        "project.settings"
+      ]
+    },
+    {
+      "id": "BAN-RUNTIME-CODE",
+      "category": "asset",
+      "description": "不修改任何运行时代码、模块实现或 Bootstrap 接线",
+      "source_quote": "不要改代码或项目设置",
+      "fields": [
+        "assets.scripts"
+      ]
+    }
+  ]
+}

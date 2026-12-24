@@ -1,0 +1,150 @@
+{
+  "apk": "/home/user/Doubao/chats/38461889946211842/InkRoads/Build/Android/InkRoads-v0.1.4.apk",
+  "sizeBytes": 18359201,
+  "sha256": "d651bcd210bddb4b28bf6ecc2bb796bcaf1adc0a70b4e33cac05095641449489",
+  "passed": true,
+  "checks": [
+    {
+      "name": "APK exists and is nonempty",
+      "passed": true,
+      "evidence": "/home/user/Doubao/chats/38461889946211842/InkRoads/Build/Android/InkRoads-v0.1.4.apk"
+    },
+    {
+      "name": "ZIP full CRC integrity",
+      "passed": true,
+      "evidence": "all entries passed"
+    },
+    {
+      "name": "No duplicate ZIP entries",
+      "passed": true,
+      "evidence": {
+        "entries": 30,
+        "unique": 30
+      }
+    },
+    {
+      "name": "DEX files and magic",
+      "passed": true,
+      "evidence": {
+        "classes.dex": "6465780a30333800"
+      }
+    },
+    {
+      "name": "Unity ARM64 native libraries",
+      "passed": true,
+      "evidence": {
+        "lib/arm64-v8a/libil2cpp.so": {
+          "bytes": 22495952,
+          "elf64_aarch64": true
+        },
+        "lib/arm64-v8a/libmain.so": {
+          "bytes": 6728,
+          "elf64_aarch64": true
+        },
+        "lib/arm64-v8a/libunity.so": {
+          "bytes": 25175544,
+          "elf64_aarch64": true
+        }
+      }
+    },
+    {
+      "name": "ARM64 is the only packaged ABI",
+      "passed": true,
+      "evidence": [
+        "lib/arm64-v8a/libil2cpp.so",
+        "lib/arm64-v8a/libmain.so",
+        "lib/arm64-v8a/libunity.so"
+      ]
+    },
+    {
+      "name": "Unity serialized data",
+      "passed": true,
+      "evidence": [
+        "assets/bin/Data/1e7dae400d7ae4a1a904aa5a480db0f3",
+        "assets/bin/Data/21f2b4b99187af104bfded599c308031",
+        "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+        "assets/bin/Data/Managed/Resources/mscorlib.dll-resources.dat",
+        "assets/bin/Data/Resources/unity_builtin_extra",
+        "assets/bin/Data/RuntimeInitializeOnLoads.json",
+        "assets/bin/Data/ScriptingAssemblies.json",
+        "assets/bin/Data/b5d5c0d6d070312058f3c45f85e52a49",
+        "assets/bin/Data/boot.config",
+        "assets/bin/Data/globalgamemanagers",
+        "assets/bin/Data/globalgamemanagers.assets.split0",
+        "assets/bin/Data/globalgamemanagers.assets.split1",
+        "assets/bin/Data/globalgamemanagers.assets.split2",
+        "assets/bin/Data/level0",
+        "assets/bin/Data/sharedassets0.assets",
+        "assets/bin/Data/unity default resources",
+        "assets/bin/Data/unity_app_guid"
+      ]
+    },
+    {
+      "name": "Android resources",
+      "passed": true,
+      "evidence": {
+        "resources.arsc": true,
+        "AndroidManifest.xml": true
+      }
+    },
+    {
+      "name": "APK signature verification",
+      "passed": true,
+      "evidence": {
+        "exitCode": 0,
+        "v1": false,
+        "v2": true,
+        "output": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: 016c4453416edf3216447a9a433bb3267062df50983f9c9be1b4cc8777c3d9b0\nSigner #1 certificate SHA-1 digest: 6dd543507e308c6569e9d330db50e0dfc68eb874\nSigner #1 certificate MD5 digest: 6ee67d49142a7600f26b015e9895e391\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: 7b38f69b3eb894e8fba13942d1a205dd977f57b80bdc2e70d17037e63f97a01f\nSigner #1 public key SHA-1 digest: 6d61aa49345a58278578fa0b8b68f7568fc285be\nSigner #1 public key MD5 digest: 2b250ae2d5f03cdf0d20f817d3866f06"
+      }
+    },
+    {
+      "name": "aapt badging",
+      "passed": true,
+      "evidence": {
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "Package identity",
+      "passed": true,
+      "evidence": {
+        "package": "com.maniforld.inkroads",
+        "versionCode": "5",
+        "versionName": "0.1.4"
+      }
+    },
+    {
+      "name": "SDK levels",
+      "passed": true,
+      "evidence": {
+        "minSdk": "26",
+        "targetSdk": "34"
+      }
+    },
+    {
+      "name": "aapt native ABI",
+      "passed": true,
+      "evidence": "arm64-v8a"
+    },
+    {
+      "name": "Unity activity and landscape orientation",
+      "passed": true,
+      "evidence": {
+        "activity": [
+          "A: android:name(0x01010003)=\"com.unity3d.player.UnityPlayerActivity\" (Raw: \"com.unity3d.player.UnityPlayerActivity\")"
+        ],
+        "orientation": [
+          "A: android:screenOrientation(0x0101001e)=(type 0x10)0x0"
+        ]
+      }
+    }
+  ],
+  "badgingSummary": {
+    "package": "com.maniforld.inkroads",
+    "versionCode": "5",
+    "versionName": "0.1.4",
+    "minSdk": "26",
+    "targetSdk": "34",
+    "nativeCode": "arm64-v8a"
+  }
+}

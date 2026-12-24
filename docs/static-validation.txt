@@ -1,0 +1,321 @@
+《墨行山河》源码验证
+
+PASS 存在 Assets/Scenes/Main.unity
+PASS 存在 Assets/Scripts/Core/GameBootstrap.cs
+PASS 存在 Assets/Scripts/Editor/AndroidBuildAndValidation.cs
+PASS 存在 Assets/Scripts/Player/OnFootController.cs
+PASS 存在 Assets/Scripts/Vehicles/VehicleController.cs
+PASS 存在 Assets/Scripts/World/WorldBuilder.cs
+PASS 存在 Assets/Scripts/Missions/MissionManager.cs
+PASS 存在 Assets/Scripts/Sandbox/SandboxDirector.cs
+PASS 存在 Assets/Scripts/UI/HudController.cs
+PASS 存在 Assets/Scripts/Art/InkArt.cs
+PASS 存在 Assets/Scripts/Audio/AudioDirector.cs
+PASS 存在 Assets/Shaders/InkLambert.shader
+PASS 存在 Assets/Shaders/InkWashTerrain.shader
+PASS 存在 Packages/manifest.json
+PASS 存在 ProjectSettings/ProjectSettings.asset
+PASS 存在 ProjectSettings/ProjectVersion.txt
+PASS 存在 Docs/GDD.md
+PASS 存在 Docs/design-contract.json
+PASS 存在 Docs/BUILD.md
+PASS 存在 Docs/QA.md
+PASS C# 模块文件数量 >= 35
+PASS 命名空间 InkArt.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / InkArt.cs
+PASS 无禁用依赖 Unity.RenderPipelines / InkArt.cs
+PASS 无禁用依赖 Cinemachine / InkArt.cs
+PASS 无禁用依赖 Addressables / InkArt.cs
+PASS 无禁用依赖 TMPro / InkArt.cs
+PASS 花括号配平 InkArt.cs
+PASS 命名空间 InkPalette.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / InkPalette.cs
+PASS 无禁用依赖 Unity.RenderPipelines / InkPalette.cs
+PASS 无禁用依赖 Cinemachine / InkPalette.cs
+PASS 无禁用依赖 Addressables / InkPalette.cs
+PASS 无禁用依赖 TMPro / InkPalette.cs
+PASS 花括号配平 InkPalette.cs
+PASS 命名空间 AudioClipFactory.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / AudioClipFactory.cs
+PASS 无禁用依赖 Unity.RenderPipelines / AudioClipFactory.cs
+PASS 无禁用依赖 Cinemachine / AudioClipFactory.cs
+PASS 无禁用依赖 Addressables / AudioClipFactory.cs
+PASS 无禁用依赖 TMPro / AudioClipFactory.cs
+PASS 花括号配平 AudioClipFactory.cs
+PASS 命名空间 AudioDirector.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / AudioDirector.cs
+PASS 无禁用依赖 Unity.RenderPipelines / AudioDirector.cs
+PASS 无禁用依赖 Cinemachine / AudioDirector.cs
+PASS 无禁用依赖 Addressables / AudioDirector.cs
+PASS 无禁用依赖 TMPro / AudioDirector.cs
+PASS 花括号配平 AudioDirector.cs
+PASS 命名空间 EditorSceneFactory.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / EditorSceneFactory.cs
+PASS 无禁用依赖 Unity.RenderPipelines / EditorSceneFactory.cs
+PASS 无禁用依赖 Cinemachine / EditorSceneFactory.cs
+PASS 无禁用依赖 Addressables / EditorSceneFactory.cs
+PASS 无禁用依赖 TMPro / EditorSceneFactory.cs
+PASS 花括号配平 EditorSceneFactory.cs
+PASS 命名空间 GameBootstrap.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / GameBootstrap.cs
+PASS 无禁用依赖 Unity.RenderPipelines / GameBootstrap.cs
+PASS 无禁用依赖 Cinemachine / GameBootstrap.cs
+PASS 无禁用依赖 Addressables / GameBootstrap.cs
+PASS 无禁用依赖 TMPro / GameBootstrap.cs
+PASS 花括号配平 GameBootstrap.cs
+PASS 命名空间 AndroidBuildAndValidation.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / AndroidBuildAndValidation.cs
+PASS 无禁用依赖 Unity.RenderPipelines / AndroidBuildAndValidation.cs
+PASS 无禁用依赖 Cinemachine / AndroidBuildAndValidation.cs
+PASS 无禁用依赖 Addressables / AndroidBuildAndValidation.cs
+PASS 无禁用依赖 TMPro / AndroidBuildAndValidation.cs
+PASS 花括号配平 AndroidBuildAndValidation.cs
+PASS 命名空间 MissionIds.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / MissionIds.cs
+PASS 无禁用依赖 Unity.RenderPipelines / MissionIds.cs
+PASS 无禁用依赖 Cinemachine / MissionIds.cs
+PASS 无禁用依赖 Addressables / MissionIds.cs
+PASS 无禁用依赖 TMPro / MissionIds.cs
+PASS 花括号配平 MissionIds.cs
+PASS 命名空间 MissionManager.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / MissionManager.cs
+PASS 无禁用依赖 Unity.RenderPipelines / MissionManager.cs
+PASS 无禁用依赖 Cinemachine / MissionManager.cs
+PASS 无禁用依赖 Addressables / MissionManager.cs
+PASS 无禁用依赖 TMPro / MissionManager.cs
+PASS 花括号配平 MissionManager.cs
+PASS 命名空间 MissionRuntime.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / MissionRuntime.cs
+PASS 无禁用依赖 Unity.RenderPipelines / MissionRuntime.cs
+PASS 无禁用依赖 Cinemachine / MissionRuntime.cs
+PASS 无禁用依赖 Addressables / MissionRuntime.cs
+PASS 无禁用依赖 TMPro / MissionRuntime.cs
+PASS 花括号配平 MissionRuntime.cs
+PASS 命名空间 MissionSaveData.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / MissionSaveData.cs
+PASS 无禁用依赖 Unity.RenderPipelines / MissionSaveData.cs
+PASS 无禁用依赖 Cinemachine / MissionSaveData.cs
+PASS 无禁用依赖 Addressables / MissionSaveData.cs
+PASS 无禁用依赖 TMPro / MissionSaveData.cs
+PASS 花括号配平 MissionSaveData.cs
+PASS 命名空间 OnFootConfig.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / OnFootConfig.cs
+PASS 无禁用依赖 Unity.RenderPipelines / OnFootConfig.cs
+PASS 无禁用依赖 Cinemachine / OnFootConfig.cs
+PASS 无禁用依赖 Addressables / OnFootConfig.cs
+PASS 无禁用依赖 TMPro / OnFootConfig.cs
+PASS 花括号配平 OnFootConfig.cs
+PASS 命名空间 OnFootController.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / OnFootController.cs
+PASS 无禁用依赖 Unity.RenderPipelines / OnFootController.cs
+PASS 无禁用依赖 Cinemachine / OnFootController.cs
+PASS 无禁用依赖 Addressables / OnFootController.cs
+PASS 无禁用依赖 TMPro / OnFootController.cs
+PASS 花括号配平 OnFootController.cs
+PASS 命名空间 TravelerVisual.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / TravelerVisual.cs
+PASS 无禁用依赖 Unity.RenderPipelines / TravelerVisual.cs
+PASS 无禁用依赖 Cinemachine / TravelerVisual.cs
+PASS 无禁用依赖 Addressables / TravelerVisual.cs
+PASS 无禁用依赖 TMPro / TravelerVisual.cs
+PASS 花括号配平 TravelerVisual.cs
+PASS 命名空间 SandboxConfig.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / SandboxConfig.cs
+PASS 无禁用依赖 Unity.RenderPipelines / SandboxConfig.cs
+PASS 无禁用依赖 Cinemachine / SandboxConfig.cs
+PASS 无禁用依赖 Addressables / SandboxConfig.cs
+PASS 无禁用依赖 TMPro / SandboxConfig.cs
+PASS 花括号配平 SandboxConfig.cs
+PASS 命名空间 SandboxDirector.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / SandboxDirector.cs
+PASS 无禁用依赖 Unity.RenderPipelines / SandboxDirector.cs
+PASS 无禁用依赖 Cinemachine / SandboxDirector.cs
+PASS 无禁用依赖 Addressables / SandboxDirector.cs
+PASS 无禁用依赖 TMPro / SandboxDirector.cs
+PASS 花括号配平 SandboxDirector.cs
+PASS 命名空间 SandboxDiscovery.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / SandboxDiscovery.cs
+PASS 无禁用依赖 Unity.RenderPipelines / SandboxDiscovery.cs
+PASS 无禁用依赖 Cinemachine / SandboxDiscovery.cs
+PASS 无禁用依赖 Addressables / SandboxDiscovery.cs
+PASS 无禁用依赖 TMPro / SandboxDiscovery.cs
+PASS 花括号配平 SandboxDiscovery.cs
+PASS 命名空间 SandboxProcedural.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / SandboxProcedural.cs
+PASS 无禁用依赖 Unity.RenderPipelines / SandboxProcedural.cs
+PASS 无禁用依赖 Cinemachine / SandboxProcedural.cs
+PASS 无禁用依赖 Addressables / SandboxProcedural.cs
+PASS 无禁用依赖 TMPro / SandboxProcedural.cs
+PASS 花括号配平 SandboxProcedural.cs
+PASS 命名空间 SandboxRoadEvents.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / SandboxRoadEvents.cs
+PASS 无禁用依赖 Unity.RenderPipelines / SandboxRoadEvents.cs
+PASS 无禁用依赖 Cinemachine / SandboxRoadEvents.cs
+PASS 无禁用依赖 Addressables / SandboxRoadEvents.cs
+PASS 无禁用依赖 TMPro / SandboxRoadEvents.cs
+PASS 花括号配平 SandboxRoadEvents.cs
+PASS 命名空间 SandboxTraffic.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / SandboxTraffic.cs
+PASS 无禁用依赖 Unity.RenderPipelines / SandboxTraffic.cs
+PASS 无禁用依赖 Cinemachine / SandboxTraffic.cs
+PASS 无禁用依赖 Addressables / SandboxTraffic.cs
+PASS 无禁用依赖 TMPro / SandboxTraffic.cs
+PASS 花括号配平 SandboxTraffic.cs
+PASS 命名空间 HudController.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / HudController.cs
+PASS 无禁用依赖 Unity.RenderPipelines / HudController.cs
+PASS 无禁用依赖 Cinemachine / HudController.cs
+PASS 无禁用依赖 Addressables / HudController.cs
+PASS 无禁用依赖 TMPro / HudController.cs
+PASS 花括号配平 HudController.cs
+PASS 命名空间 InkInput.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / InkInput.cs
+PASS 无禁用依赖 Unity.RenderPipelines / InkInput.cs
+PASS 无禁用依赖 Cinemachine / InkInput.cs
+PASS 无禁用依赖 Addressables / InkInput.cs
+PASS 无禁用依赖 TMPro / InkInput.cs
+PASS 花括号配平 InkInput.cs
+PASS 命名空间 UIWidgets.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / UIWidgets.cs
+PASS 无禁用依赖 Unity.RenderPipelines / UIWidgets.cs
+PASS 无禁用依赖 Cinemachine / UIWidgets.cs
+PASS 无禁用依赖 Addressables / UIWidgets.cs
+PASS 无禁用依赖 TMPro / UIWidgets.cs
+PASS 花括号配平 UIWidgets.cs
+PASS 命名空间 ThirdPersonCamera.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / ThirdPersonCamera.cs
+PASS 无禁用依赖 Unity.RenderPipelines / ThirdPersonCamera.cs
+PASS 无禁用依赖 Cinemachine / ThirdPersonCamera.cs
+PASS 无禁用依赖 Addressables / ThirdPersonCamera.cs
+PASS 无禁用依赖 TMPro / ThirdPersonCamera.cs
+PASS 花括号配平 ThirdPersonCamera.cs
+PASS 命名空间 VehicleController.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / VehicleController.cs
+PASS 无禁用依赖 Unity.RenderPipelines / VehicleController.cs
+PASS 无禁用依赖 Cinemachine / VehicleController.cs
+PASS 无禁用依赖 Addressables / VehicleController.cs
+PASS 无禁用依赖 TMPro / VehicleController.cs
+PASS 花括号配平 VehicleController.cs
+PASS 命名空间 VehicleTuning.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / VehicleTuning.cs
+PASS 无禁用依赖 Unity.RenderPipelines / VehicleTuning.cs
+PASS 无禁用依赖 Cinemachine / VehicleTuning.cs
+PASS 无禁用依赖 Addressables / VehicleTuning.cs
+PASS 无禁用依赖 TMPro / VehicleTuning.cs
+PASS 花括号配平 VehicleTuning.cs
+PASS 命名空间 VehicleVisualBuilder.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / VehicleVisualBuilder.cs
+PASS 无禁用依赖 Unity.RenderPipelines / VehicleVisualBuilder.cs
+PASS 无禁用依赖 Cinemachine / VehicleVisualBuilder.cs
+PASS 无禁用依赖 Addressables / VehicleVisualBuilder.cs
+PASS 无禁用依赖 TMPro / VehicleVisualBuilder.cs
+PASS 花括号配平 VehicleVisualBuilder.cs
+PASS 命名空间 WorldBuilder.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldBuilder.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldBuilder.cs
+PASS 无禁用依赖 Cinemachine / WorldBuilder.cs
+PASS 无禁用依赖 Addressables / WorldBuilder.cs
+PASS 无禁用依赖 TMPro / WorldBuilder.cs
+PASS 花括号配平 WorldBuilder.cs
+PASS 命名空间 WorldDiscoveryAnchor.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldDiscoveryAnchor.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldDiscoveryAnchor.cs
+PASS 无禁用依赖 Cinemachine / WorldDiscoveryAnchor.cs
+PASS 无禁用依赖 Addressables / WorldDiscoveryAnchor.cs
+PASS 无禁用依赖 TMPro / WorldDiscoveryAnchor.cs
+PASS 花括号配平 WorldDiscoveryAnchor.cs
+PASS 命名空间 WorldHeightField.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldHeightField.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldHeightField.cs
+PASS 无禁用依赖 Cinemachine / WorldHeightField.cs
+PASS 无禁用依赖 Addressables / WorldHeightField.cs
+PASS 无禁用依赖 TMPro / WorldHeightField.cs
+PASS 花括号配平 WorldHeightField.cs
+PASS 命名空间 WorldMaterialFactory.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldMaterialFactory.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldMaterialFactory.cs
+PASS 无禁用依赖 Cinemachine / WorldMaterialFactory.cs
+PASS 无禁用依赖 Addressables / WorldMaterialFactory.cs
+PASS 无禁用依赖 TMPro / WorldMaterialFactory.cs
+PASS 花括号配平 WorldMaterialFactory.cs
+PASS 命名空间 WorldMeshBatch.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldMeshBatch.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldMeshBatch.cs
+PASS 无禁用依赖 Cinemachine / WorldMeshBatch.cs
+PASS 无禁用依赖 Addressables / WorldMeshBatch.cs
+PASS 无禁用依赖 TMPro / WorldMeshBatch.cs
+PASS 花括号配平 WorldMeshBatch.cs
+PASS 命名空间 WorldPropBuilder.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldPropBuilder.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldPropBuilder.cs
+PASS 无禁用依赖 Cinemachine / WorldPropBuilder.cs
+PASS 无禁用依赖 Addressables / WorldPropBuilder.cs
+PASS 无禁用依赖 TMPro / WorldPropBuilder.cs
+PASS 花括号配平 WorldPropBuilder.cs
+PASS 命名空间 WorldReferences.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldReferences.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldReferences.cs
+PASS 无禁用依赖 Cinemachine / WorldReferences.cs
+PASS 无禁用依赖 Addressables / WorldReferences.cs
+PASS 无禁用依赖 TMPro / WorldReferences.cs
+PASS 花括号配平 WorldReferences.cs
+PASS 命名空间 WorldRoadBuilder.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldRoadBuilder.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldRoadBuilder.cs
+PASS 无禁用依赖 Cinemachine / WorldRoadBuilder.cs
+PASS 无禁用依赖 Addressables / WorldRoadBuilder.cs
+PASS 无禁用依赖 TMPro / WorldRoadBuilder.cs
+PASS 花括号配平 WorldRoadBuilder.cs
+PASS 命名空间 WorldTerrainBuilder.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldTerrainBuilder.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldTerrainBuilder.cs
+PASS 无禁用依赖 Cinemachine / WorldTerrainBuilder.cs
+PASS 无禁用依赖 Addressables / WorldTerrainBuilder.cs
+PASS 无禁用依赖 TMPro / WorldTerrainBuilder.cs
+PASS 花括号配平 WorldTerrainBuilder.cs
+PASS 命名空间 WorldValidation.cs
+PASS 无禁用依赖 UnityEngine.InputSystem / WorldValidation.cs
+PASS 无禁用依赖 Unity.RenderPipelines / WorldValidation.cs
+PASS 无禁用依赖 Cinemachine / WorldValidation.cs
+PASS 无禁用依赖 Addressables / WorldValidation.cs
+PASS 无禁用依赖 TMPro / WorldValidation.cs
+PASS 花括号配平 WorldValidation.cs
+PASS 包依赖 com.unity.ugui
+PASS 包依赖 com.unity.modules.audio
+PASS 包依赖 com.unity.modules.physics
+PASS 包依赖 com.unity.modules.ui
+PASS 最低 Android API 26
+PASS Android ARM64
+PASS Android IL2CPP
+PASS Android 包名
+PASS 主场景引用正确 Bootstrap GUID
+PASS Build Settings 引用主场景 GUID
+PASS 运行时创建 EventSystem
+PASS 世界数学验证入口
+PASS 箱体朝外绕序
+PASS 圆柱/圆锥朝外绕序
+PASS 落石/路障保留碰撞
+PASS 横风限制在 35 m 内
+PASS 横风冲量与帧率无关
+PASS 箱体面朝外 (0, 1, 2, 3)
+PASS 箱体面朝外 (4, 7, 6, 5)
+PASS 箱体面朝外 (3, 2, 6, 7)
+PASS 箱体面朝外 (0, 4, 5, 1)
+PASS 箱体面朝外 (1, 5, 6, 2)
+PASS 箱体面朝外 (0, 3, 7, 4)
+PASS 圆柱侧面朝外
+PASS 圆锥顶面朝上
+PASS 水面朝上
+PASS 道路朝上
+PASS 赛程距离复算 978.6194 m
+PASS 初始极速理论时间 56.8231 s
+PASS 45 km/h 时间 78.2896 s
+PASS 巡山时间低于 150 s
+PASS 契约与 GDD 使用同一赛程距离
+PASS 任务时限 180.0
+PASS 任务时限 240.0
+PASS 任务时限 150.0
+PASS 设计契约 strict + draft 校验
+
+结果：PASS
+说明：本脚本不替代 Unity Play、Shader 实编译、APK 构建或真机试玩。

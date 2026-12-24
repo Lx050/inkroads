@@ -1,0 +1,1075 @@
+{
+  "schema_version": "6.0",
+  "task": {
+    "title": "《墨行山河》垂直切片玩法规格与设计契约",
+    "source_text": "为《墨行山河》制作可实施的完整垂直切片玩法规格，并维护设计契约。项目根目录：/home/user/Doubao/chats/38461889946211842/InkRoads。先完整阅读 Docs/INTEGRATION_CONTRACT.md、Docs/design-contract.json，以及本机 doubao-game-designer Skill 的必要工作流。用户已冻结：Android 手机版 Unity、载具沙盒开放世界、完整垂直切片、水墨国风。你只可写 Docs/GDD.md 和 Docs/design-contract.json（及其校验器自动产生的 scope-lock 文件），不要改代码或项目设置。规格必须包含 60–120 秒走读、三任务生命周期、墨印资源与车辆调校解锁、探索/随机事件、失败恢复、存档、P0/非目标、可计算数值与验收；数值需脚本复算。运行范围冻结及契约校验，修复所有 BLOCK，报告校验结果与文件绝对路径。\n\n冻结基线（来自 Docs/INTEGRATION_CONTRACT.md）：平台 Android 手机，Unity 2022.3 LTS，Built-in Render Pipeline，横屏，60/30 fps 自适应；类型单机第三人称开放世界载具沙盒，完整 10–15 分钟垂直切片；美术程序化低多边形山水、纸张底色、墨色描边与轻量雾，无外部模型/付费素材依赖；内容 1 辆可驾驶机关车、1 张约 1 km² 地图、3 个任务、6 个探索点、轻量 AI 交通与随机路况事件；非目标：战斗、多人、真实车辆模拟、无限地图、内购、账号系统；不引入 Input System、URP、Addressables、Cinemachine、TextMeshPro 等外部依赖；Agent 10 独占 ProjectSettings/、Packages/、Assets/Scripts/Editor/、Assets/Scripts/Tests/、Tools/、Docs/BUILD.md、Docs/QA.md；当前 Linux 环境未安装 Unity/.NET，不得声称已生成 APK 或已在 Unity 运行。",
+    "readiness_target": "review",
+    "flags": {
+      "capacity": false,
+      "handoff": true,
+      "html": false,
+      "lifecycle": true,
+      "numbers": true,
+      "persistence": true,
+      "probability": false,
+      "production": true,
+      "resources": true,
+      "scope_constraints": true
+    }
+  },
+  "authority": {
+    "allowed_changes": [
+      {
+        "id": "ALLOW-MISSION-RULE",
+        "category": "rule",
+        "description": "送信、寻卷、巡山计时赛三任务的接取、推进、超时回退与一次性奖励规则",
+        "source_quote": "三任务生命周期",
+        "fields": ["mission.rules"]
+      },
+      {
+        "id": "ALLOW-SEAL-RESOURCE",
+        "category": "resource",
+        "description": "墨印的来源、单笔数量与调校消耗规则",
+        "source_quote": "墨印资源与车辆调校解锁",
+        "fields": ["resource.ink_seals"]
+      },
+      {
+        "id": "ALLOW-VEHICLE-TUNING",
+        "category": "parameter",
+        "description": "车辆极速、车况与调校等级参数",
+        "source_quote": "墨印资源与车辆调校解锁",
+        "fields": ["vehicle.tuning"]
+      },
+      {
+        "id": "ALLOW-WORLD-CONTENT",
+        "category": "content",
+        "description": "6 个探索点、AI 交通与随机路况事件的配置、触发与对象上限",
+        "source_quote": "探索/随机事件",
+        "fields": ["world.discovery_events"]
+      },
+      {
+        "id": "ALLOW-HUD-FEEDBACK",
+        "category": "feedback",
+        "description": "HUD 目标、提示、toast 与结算界面的文案与反馈规则",
+        "source_quote": "可计算数值与验收",
+        "fields": ["hud.feedback"]
+      },
+      {
+        "id": "ALLOW-DOC-FILES",
+        "category": "rule",
+        "description": "仅撰写 Docs/GDD.md 与 Docs/design-contract.json 及校验器自动产生的 scope-lock 文件",
+        "source_quote": "只可写 Docs/GDD.md 和 Docs/design-contract.json（及其校验器自动产生的 scope-lock 文件）",
+        "fields": ["docs.spec_files"]
+      }
+    ],
+    "forbidden_changes": [
+      {
+        "id": "BAN-RUNTIME-CODE",
+        "category": "asset",
+        "description": "不修改任何运行时代码、模块实现或 Bootstrap 接线",
+        "source_quote": "不要改代码或项目设置",
+        "fields": ["assets.scripts"]
+      },
+      {
+        "id": "BAN-PROJECT-SETTINGS",
+        "category": "asset",
+        "description": "不修改 ProjectSettings、Packages、Editor、Tests、Tools 与 BUILD/QA 文档",
+        "source_quote": "不要改代码或项目设置",
+        "fields": ["project.settings"]
+      },
+      {
+        "id": "BAN-EXTERNAL-ASSET",
+        "category": "asset",
+        "description": "不引入外部模型、贴图、音频素材或付费资源",
+        "source_quote": "无外部模型/付费素材依赖",
+        "fields": ["asset.external_content"]
+      },
+      {
+        "id": "BAN-NONFEATURE",
+        "category": "rule",
+        "description": "不做战斗、多人联网、真实车辆模拟、无限地图、内购、账号系统",
+        "source_quote": "非目标：战斗、多人、真实车辆模拟、无限地图、内购、账号系统",
+        "fields": ["gameplay.non_features"]
+      },
+      {
+        "id": "BAN-ENGINE-DEP",
+        "category": "asset",
+        "description": "不引入 Input System、URP、Addressables、Cinemachine、TextMeshPro 等外部依赖",
+        "source_quote": "不引入 Input System、URP、Addressables、Cinemachine、TextMeshPro 等外部依赖",
+        "fields": ["engine.dependencies"]
+      }
+    ],
+    "proposed_changes": [
+      {
+        "id": "CHG-MISSION",
+        "category": "rule",
+        "description": "定义送信、寻卷、巡山三类委托的触发、阶段、超时回退与一次性奖励",
+        "problem": "切片需要可接取、可完成、可失败重试的完整任务闭环",
+        "scope_effect": "modify",
+        "authority_ids": ["ALLOW-MISSION-RULE"],
+        "fields": ["mission.rules"],
+        "responsibilities": ["program", "level_design", "qa"],
+        "tradeoff": "",
+        "priority": "P0"
+      },
+      {
+        "id": "CHG-SEAL",
+        "category": "resource",
+        "description": "定义墨印来源、单笔入账与累计解锁阈值账本",
+        "problem": "成长需要可计算、可闭合的资源收支与升阶条件",
+        "scope_effect": "modify",
+        "authority_ids": ["ALLOW-SEAL-RESOURCE"],
+        "fields": ["resource.ink_seals"],
+        "responsibilities": ["program", "config", "qa"],
+        "tradeoff": "",
+        "priority": "P0"
+      },
+      {
+        "id": "CHG-TUNING",
+        "category": "parameter",
+        "description": "定义三档车辆调校的极速、车况上限与解锁阈值",
+        "problem": "墨印必须转化为可感知的车辆能力提升",
+        "scope_effect": "modify",
+        "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+        "fields": ["vehicle.tuning"],
+        "responsibilities": ["program", "config", "qa"],
+        "tradeoff": "",
+        "priority": "P0"
+      },
+      {
+        "id": "CHG-WORLD",
+        "category": "content",
+        "description": "定义探索点、AI 交通与三类路况事件的触发与上限",
+        "problem": "开放世界需要漫游回报与轻量随机路况",
+        "scope_effect": "modify",
+        "authority_ids": ["ALLOW-WORLD-CONTENT"],
+        "fields": ["world.discovery_events"],
+        "responsibilities": ["level_design", "program", "qa"],
+        "tradeoff": "",
+        "priority": "P0"
+      },
+      {
+        "id": "CHG-HUD",
+        "category": "feedback",
+        "description": "定义目标提示、操作反馈、暂停与结算界面文案规则",
+        "problem": "玩家需要读懂当前目标、操作后果与失败原因",
+        "scope_effect": "modify",
+        "authority_ids": ["ALLOW-HUD-FEEDBACK"],
+        "fields": ["hud.feedback"],
+        "responsibilities": ["ui", "program"],
+        "tradeoff": "",
+        "priority": "P0"
+      },
+      {
+        "id": "CHG-DOC",
+        "category": "rule",
+        "description": "在 Docs 内沉淀 GDD 与设计契约，不改运行时与设置",
+        "problem": "规格需要可交接、可校验的书面真值",
+        "scope_effect": "reuse",
+        "authority_ids": ["ALLOW-DOC-FILES"],
+        "fields": ["docs.spec_files"],
+        "responsibilities": ["design"],
+        "tradeoff": "",
+        "priority": "P0"
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "ASM-ANDROID-PERF",
+      "statement": "Android 真机 60/30 fps 自适应；交通车与并发事件上限为当前实现取值，需真机试玩校准",
+      "impact": "high",
+      "status": "test_value",
+      "validation": "Validate Slice 菜单静态走查后，以真机帧率与同屏对象数回填校准"
+    },
+    {
+      "id": "ASM-NO-BUILD",
+      "statement": "当前 Linux 环境未安装 Unity/Android SDK；已安装本地 .NET SDK 并完成 C# 引用编译，但不声称已生成 APK 或已在 Unity/真机运行",
+      "impact": "low",
+      "status": "confirmed",
+      "validation": "INTEGRATION_CONTRACT.md 工程与验收节"
+    },
+    {
+      "id": "ASM-SAVE-PREFS",
+      "statement": "切片进度以 PlayerPrefs 单键存档，单机运行，无跨端同步",
+      "impact": "low",
+      "status": "confirmed",
+      "validation": "MissionSaveData 存档结构与 MissionManager.ResetSlice 行为"
+    }
+  ],
+  "rules": [
+    {
+      "id": "RULE-COURIER",
+      "title": "送信委托",
+      "definition": "玩家在村落 CourierPickup 交互接取并取件，180 秒内送到西坡茶亭 CourierDrop；送达一次性结算墨印，超时进入失败并可在起点重试。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-SEAL-PER-MISSION", "PAR-MISSION-COUNT"],
+      "state_machine_ids": ["SM-MISSION"],
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "RULE-RECOVERY-MISSION",
+      "title": "寻卷委托",
+      "definition": "玩家在竹林 RecoveryPickup 交互取卷；取卷时若在车上会自动下车，护送阶段禁止再次上车，须在 240 秒内步行送到 RecoveryDrop；超时失败并可在起点重试。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-SEAL-PER-MISSION"],
+      "state_machine_ids": ["SM-MISSION"],
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "RULE-RACE",
+      "title": "巡山计时赛",
+      "definition": "玩家从 RaceStart 发车，按 RaceCheckpoints 给定顺序依次通过检查点，最后到达 RaceFinish；错序通过不计入进度，限时内完成一次性结算墨印。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-SEAL-PER-MISSION", "PAR-CHECKPOINT-COUNT", "PAR-RACE-LIMIT", "PAR-RACE-DISTANCE"],
+      "state_machine_ids": ["SM-MISSION"],
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "RULE-SEAL-EARN",
+      "title": "墨印入账",
+      "definition": "墨印只通过任务完成获得；每个任务只结算一次，重复进入不重复入账；探索点只点亮计数，不发放墨印。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-SEAL-PER-MISSION", "PAR-MISSION-COUNT"],
+      "state_machine_ids": ["SM-DISCOVERY"],
+      "authority_ids": ["ALLOW-SEAL-RESOURCE"],
+      "fields": ["resource.ink_seals"]
+    },
+    {
+      "id": "RULE-TUNING",
+      "title": "车辆调校解锁",
+      "definition": "调校按累计墨印数阈值升阶：达到 L1 阈值升 1 档，达到 L2 阈值升 2 档；升阶不扣除墨印，等级由 MissionManager.VehicleUpgradeLevel 记录；ApplyUpgrade 只在等级实际变化时应用并补满车况，HUD 重复刷新不修车。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-THRESHOLD-L1", "PAR-THRESHOLD-L2", "PAR-TOP0", "PAR-TOP1", "PAR-TOP2"],
+      "state_machine_ids": ["SM-VEHICLE"],
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "RULE-DISCOVERY",
+      "title": "探索点发现",
+      "definition": "七个探索点分布在村落、山门、竹林、水岸与岔路；玩家进入 18 m 触发半径后调用 NotifyDiscovery(id)，地标由朱砂变青玉并计入 DiscoveredCount；稳定 ID 跨会话去重，重开时同步清空。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-DISCOVERY-COUNT", "PAR-DISCOVERY-RADIUS"],
+      "state_machine_ids": ["SM-DISCOVERY"],
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "RULE-EVENT",
+      "title": "AI 交通与随机路况",
+      "definition": "AI 交通车沿 TrafficLoop 环路行驶，数量不超上限，其中商队另有上限；路况事件在当前玩家 25–160 m 内的候选点生成，可用类型等概率抽取，受类型冷却与并发上限约束；落石/路障有碰撞，横风仅作用于事件 35 m 内载具，结束后销毁对象。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-EVENT-CAP", "PAR-TRAFFIC-CAP", "PAR-CARAVAN-CAP", "PAR-EVENT-COOLDOWN"],
+      "state_machine_ids": ["SM-ROAD-EVENT"],
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "RULE-VEHICLE-RECOVERY",
+      "title": "车况与失事复位",
+      "definition": "Health01 按 healthMax 归一，起始满值；碰撞剐蹭掉车况，车况归零判失事，自动复位到最近安全点并补满车况；行驶中按 R 只扶正移到安全位置，不修车况。",
+      "priority": "P0",
+      "parameter_ids": ["PAR-HEALTH-START", "PAR-HEALTH-MAX0", "PAR-HEALTH-MAX2"],
+      "state_machine_ids": ["SM-VEHICLE"],
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "RULE-SAVE",
+      "title": "存档与损坏回退",
+      "definition": "任务完成、探索点发现、调校解锁及暂停前写入带版本号的 PlayerPrefs 存档；启动时校验版本与解析，损坏或版本不符则丢弃旧档回退全新切片。",
+      "priority": "P0",
+      "parameter_ids": [],
+      "state_machine_ids": ["SM-SAVE"],
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "RULE-PAUSE-RESTART",
+      "title": "暂停与切片重开",
+      "definition": "Esc 暂停冻结时间并清空边沿输入；重开切片清空任务、墨印、探索点与调校进度，回到出生点与车辆生成点。",
+      "priority": "P0",
+      "parameter_ids": [],
+      "state_machine_ids": ["SM-SAVE"],
+      "authority_ids": ["ALLOW-HUD-FEEDBACK"],
+      "fields": ["hud.feedback"]
+    },
+    {
+      "id": "RULE-INPUT",
+      "title": "双区触控与桌面输入",
+      "definition": "移动/视角双区触控与桌面 WASD、方向键、鼠标、E、R、Esc 并存；每帧边沿输入只消费一次，暂停态不产生操作。",
+      "priority": "P0",
+      "parameter_ids": [],
+      "state_machine_ids": [],
+      "authority_ids": ["ALLOW-HUD-FEEDBACK"],
+      "fields": ["hud.feedback"]
+    },
+    {
+      "id": "RULE-ONBOARDING",
+      "title": "出生引导",
+      "definition": "出生后先以步行教学走近机关车，上车后引出第一个送信委托；提示随首次操作完成淡出，不提前倾倒全部规则。",
+      "priority": "P0",
+      "parameter_ids": [],
+      "state_machine_ids": [],
+      "authority_ids": ["ALLOW-HUD-FEEDBACK"],
+      "fields": ["hud.feedback"]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "PAR-MISSION-COUNT",
+      "name": "mission_count",
+      "value": 3,
+      "unit": "个",
+      "source": "user",
+      "source_quote": "3 个任务",
+      "min": 3,
+      "max": 3
+    },
+    {
+      "id": "PAR-SEAL-PER-MISSION",
+      "name": "seal_per_mission",
+      "value": 1,
+      "unit": "墨印",
+      "source": "design_initial",
+      "min": 0,
+      "max": 3,
+      "authority_ids": ["ALLOW-SEAL-RESOURCE"],
+      "fields": ["resource.ink_seals"]
+    },
+    {
+      "id": "PAR-DISCOVERY-COUNT",
+      "name": "discovery_count",
+      "value": 7,
+      "unit": "个",
+      "source": "design_initial",
+      "min": 6,
+      "max": 8,
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "PAR-DISCOVERY-RADIUS",
+      "name": "discovery_radius",
+      "value": 18,
+      "unit": "m",
+      "source": "design_initial",
+      "min": 8,
+      "max": 30,
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "PAR-THRESHOLD-L1",
+      "name": "upgrade_threshold_l1",
+      "value": 1,
+      "unit": "墨印",
+      "source": "design_initial",
+      "min": 0,
+      "max": 3,
+      "authority_ids": ["ALLOW-SEAL-RESOURCE"],
+      "fields": ["resource.ink_seals"]
+    },
+    {
+      "id": "PAR-THRESHOLD-L2",
+      "name": "upgrade_threshold_l2",
+      "value": 2,
+      "unit": "墨印",
+      "source": "design_initial",
+      "min": 0,
+      "max": 3,
+      "authority_ids": ["ALLOW-SEAL-RESOURCE"],
+      "fields": ["resource.ink_seals"]
+    },
+    {
+      "id": "PAR-TOP0",
+      "name": "top_speed_l0",
+      "value": 62,
+      "unit": "kph",
+      "source": "design_initial",
+      "min": 30,
+      "max": 80,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-TOP1",
+      "name": "top_speed_l1",
+      "value": 78,
+      "unit": "kph",
+      "source": "design_initial",
+      "min": 30,
+      "max": 90,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-TOP2",
+      "name": "top_speed_l2",
+      "value": 95,
+      "unit": "kph",
+      "source": "design_initial",
+      "min": 30,
+      "max": 110,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-HEALTH-START",
+      "name": "health_start",
+      "value": 1.0,
+      "unit": "01",
+      "source": "design_initial",
+      "min": 0,
+      "max": 1,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-HEALTH-MAX0",
+      "name": "health_max_l0",
+      "value": 100,
+      "unit": "点",
+      "source": "design_initial",
+      "min": 50,
+      "max": 150,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-HEALTH-MAX2",
+      "name": "health_max_l2",
+      "value": 125,
+      "unit": "点",
+      "source": "design_initial",
+      "min": 50,
+      "max": 160,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-RACE-LIMIT",
+      "name": "race_time_limit",
+      "value": 150,
+      "unit": "s",
+      "source": "design_initial",
+      "min": 60,
+      "max": 240,
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "PAR-CHECKPOINT-COUNT",
+      "name": "race_checkpoint_count",
+      "value": 4,
+      "unit": "个",
+      "source": "design_initial",
+      "min": 1,
+      "max": 6,
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "PAR-RACE-DISTANCE",
+      "name": "race_distance",
+      "value": 978.6194,
+      "unit": "m",
+      "source": "design_initial",
+      "min": 300,
+      "max": 1400,
+      "authority_ids": ["ALLOW-MISSION-RULE"],
+      "fields": ["mission.rules"]
+    },
+    {
+      "id": "PAR-RACE-AVG-KPH",
+      "name": "race_avg_cruise",
+      "value": 45,
+      "unit": "kph",
+      "source": "design_initial",
+      "min": 20,
+      "max": 70,
+      "authority_ids": ["ALLOW-VEHICLE-TUNING"],
+      "fields": ["vehicle.tuning"]
+    },
+    {
+      "id": "PAR-TRAFFIC-CAP",
+      "name": "traffic_cap",
+      "value": 5,
+      "unit": "辆",
+      "source": "design_initial",
+      "min": 0,
+      "max": 8,
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "PAR-CARAVAN-CAP",
+      "name": "caravan_cap",
+      "value": 1,
+      "unit": "辆",
+      "source": "design_initial",
+      "min": 0,
+      "max": 2,
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "PAR-EVENT-CAP",
+      "name": "event_concurrent_cap",
+      "value": 2,
+      "unit": "个",
+      "source": "design_initial",
+      "min": 0,
+      "max": 4,
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    },
+    {
+      "id": "PAR-EVENT-COOLDOWN",
+      "name": "event_global_cooldown",
+      "value": 18,
+      "unit": "s",
+      "source": "design_initial",
+      "min": 5,
+      "max": 60,
+      "authority_ids": ["ALLOW-WORLD-CONTENT"],
+      "fields": ["world.discovery_events"]
+    }
+  ],
+  "numeric_requirements": [
+    {
+      "id": "NUMREQ-SEAL-ECONOMY",
+      "statement": "切片墨印总量能否在两次任务后达到满级调校阈值",
+      "source": "design_goal",
+      "assertion_ids": ["ASSERT-SEAL-TOTAL", "ASSERT-L1-UNLOCK", "ASSERT-L2-UNLOCK"]
+    },
+    {
+      "id": "NUMREQ-TUNING-GAIN",
+      "statement": "相邻调校档位极速与车况上限是否有可感知提升",
+      "source": "design_goal",
+      "assertion_ids": ["ASSERT-SPEED-L1", "ASSERT-SPEED-L2", "ASSERT-HEALTH-L2"]
+    },
+    {
+      "id": "NUMREQ-RACE-WINDOW",
+      "statement": "巡山计时赛在 L0 基线与常规巡航下能否在时限内完成",
+      "source": "design_goal",
+      "assertion_ids": ["ASSERT-RACE-L0", "ASSERT-RACE-CRUISE"]
+    }
+  ],
+  "numerical_assertions": [
+    {
+      "id": "ASSERT-SEAL-TOTAL",
+      "scenario": "normal",
+      "expression": "missions * seal_per",
+      "inputs": {"missions": "PAR-MISSION-COUNT", "seal_per": "PAR-SEAL-PER-MISSION"},
+      "declared_value": 3,
+      "unit": "墨印",
+      "tolerance": 0,
+      "acceptance": {"operator": ">=", "value": 2}
+    },
+    {
+      "id": "ASSERT-L1-UNLOCK",
+      "scenario": "boundary",
+      "expression": "seal_per",
+      "inputs": {"seal_per": "PAR-SEAL-PER-MISSION"},
+      "declared_value": 1,
+      "unit": "墨印",
+      "tolerance": 0,
+      "acceptance": {"operator": ">=", "value": 1}
+    },
+    {
+      "id": "ASSERT-L2-UNLOCK",
+      "scenario": "boundary",
+      "expression": "2 * seal_per",
+      "inputs": {"seal_per": "PAR-SEAL-PER-MISSION"},
+      "declared_value": 2,
+      "unit": "墨印",
+      "tolerance": 0,
+      "acceptance": {"operator": ">=", "value": 2}
+    },
+    {
+      "id": "ASSERT-SPEED-L1",
+      "scenario": "normal",
+      "expression": "top1 - top0",
+      "inputs": {"top1": "PAR-TOP1", "top0": "PAR-TOP0"},
+      "declared_value": 16,
+      "unit": "kph",
+      "tolerance": 0,
+      "acceptance": {"operator": ">=", "value": 0}
+    },
+    {
+      "id": "ASSERT-SPEED-L2",
+      "scenario": "normal",
+      "expression": "top2 - top1",
+      "inputs": {"top2": "PAR-TOP2", "top1": "PAR-TOP1"},
+      "declared_value": 17,
+      "unit": "kph",
+      "tolerance": 0,
+      "acceptance": {"operator": ">=", "value": 0}
+    },
+    {
+      "id": "ASSERT-HEALTH-L2",
+      "scenario": "normal",
+      "expression": "h2 - h0",
+      "inputs": {"h2": "PAR-HEALTH-MAX2", "h0": "PAR-HEALTH-MAX0"},
+      "declared_value": 25,
+      "unit": "点",
+      "tolerance": 0,
+      "acceptance": {"operator": ">=", "value": 0}
+    },
+    {
+      "id": "ASSERT-RACE-L0",
+      "scenario": "normal",
+      "expression": "dist / (top0 / 3.6)",
+      "inputs": {"dist": "PAR-RACE-DISTANCE", "top0": "PAR-TOP0"},
+      "declared_value": 56.8231,
+      "unit": "s",
+      "tolerance": 0.2,
+      "acceptance": {"operator": "<=", "value": 150}
+    },
+    {
+      "id": "ASSERT-RACE-CRUISE",
+      "scenario": "normal",
+      "expression": "dist / (avg / 3.6)",
+      "inputs": {"dist": "PAR-RACE-DISTANCE", "avg": "PAR-RACE-AVG-KPH"},
+      "declared_value": 78.2896,
+      "unit": "s",
+      "tolerance": 0.2,
+      "acceptance": {"operator": "<=", "value": 150}
+    }
+  ],
+  "state_machines": [
+    {
+      "id": "SM-MISSION",
+      "initial_state": "AVAILABLE",
+      "states": [
+        {"id": "AVAILABLE", "entry": "委托挂在触发点，HUD 显示可接目标、地点与交互提示", "exit": "玩家交互接取，或超时失败后回退到此状态"},
+        {"id": "IN_PROGRESS", "entry": "已接取并初始化送信 180 秒/寻卷 240 秒/巡山 150 秒；显示阶段目标与进度", "exit": "送达或过线完成，或限时耗尽失败"},
+        {"id": "COMPLETED", "entry": "奖励一次性结算，墨印与完成数入册", "exit": "不再产生奖励；切片重开时重置"}
+      ],
+      "event_order": ["accept", "pickup", "timeout_fallback", "progress_check", "reward_settle", "restart"],
+      "transitions": [
+        {
+          "id": "TRIG-ACCEPT",
+          "from": "AVAILABLE",
+          "event": "玩家在触发半径内按交互",
+          "to": "IN_PROGRESS",
+          "effect": "初始化对应委托计时与阶段；寻卷取卷后强制步行护送",
+          "repeat_policy": "同一委托接取事件只结算一次",
+          "cleanup": "清除接取提示与触发高亮"
+        },
+        {
+          "id": "TRIG-DELIVER",
+          "from": "IN_PROGRESS",
+          "event": "到达交件点或按顺序通过全部检查点并到终点",
+          "to": "COMPLETED",
+          "effect": "一次性结算墨印，CompletedCount 加一",
+          "repeat_policy": "奖励事件 ID 去重，重复进入不重复入账",
+          "cleanup": "隐藏任务标记，更新 HUD 目标"
+        },
+        {
+          "id": "TRIG-TIMEOUT",
+          "from": "IN_PROGRESS",
+          "event": "限时耗尽",
+          "to": "AVAILABLE",
+          "effect": "委托回到触发点可重接；已入账墨印不回收",
+          "repeat_policy": "超时只触发一次，重置阶段进度",
+          "cleanup": "清除阶段标记与计时显示"
+        },
+        {
+          "id": "TRIG-RESTART-MISSION",
+          "from": "COMPLETED",
+          "event": "切片重开",
+          "to": "AVAILABLE",
+          "effect": "清空完成状态与奖励记录",
+          "repeat_policy": "重开事件只执行一次",
+          "cleanup": "重置任务管理器与 HUD"
+        }
+      ]
+    },
+    {
+      "id": "SM-VEHICLE",
+      "initial_state": "PARKED",
+      "states": [
+        {"id": "PARKED", "entry": "机关车停在生成点或复位点，步行角色在旁", "exit": "玩家上车接管"},
+        {"id": "DRIVING", "entry": "驾驶状态，油门、转向、制动生效", "exit": "下车，或车况归零失事"},
+        {"id": "WRECKED", "entry": "车况归零，车辆失去动力并自动复位", "exit": "复位补满车况后恢复当前驾驶控制"}
+      ],
+      "event_order": ["enter", "exit", "damage", "wreck", "recover", "reset"],
+      "transitions": [
+        {
+          "id": "TRIG-ENTER",
+          "from": "PARKED",
+          "event": "玩家靠近机关车按交互上车",
+          "to": "DRIVING",
+          "effect": "隐藏并锁定步行角色，镜头切跟车",
+          "repeat_policy": "上车事件一次结算",
+          "cleanup": "清除上车提示"
+        },
+        {
+          "id": "TRIG-EXIT",
+          "from": "DRIVING",
+          "event": "驾驶中按交互下车",
+          "to": "PARKED",
+          "effect": "角色落在 ExitPoint，恢复步行控制",
+          "repeat_policy": "下车事件一次结算",
+          "cleanup": "恢复步行镜头与提示"
+        },
+        {
+          "id": "TRIG-WRECK",
+          "from": "DRIVING",
+          "event": "Health01 归零",
+          "to": "WRECKED",
+          "effect": "切断动力，记录失事位置",
+          "repeat_policy": "失事状态只进入一次",
+          "cleanup": "等待自动复位"
+        },
+        {
+          "id": "TRIG-RECOVER",
+          "from": "WRECKED",
+          "event": "自动复位到最近安全点",
+          "to": "DRIVING",
+          "effect": "车况补满，车辆在安全点继续由玩家驾驶",
+          "repeat_policy": "每次失事复位一次",
+          "cleanup": "清除失事标记"
+        },
+        {
+          "id": "TRIG-RESET-DRIVING",
+          "from": "DRIVING",
+          "event": "行驶中按 R 扶正",
+          "to": "DRIVING",
+          "effect": "扶正并移到安全位置，车况不修复",
+          "repeat_policy": "复位每次按压触发一次",
+          "cleanup": "记录未修复车况"
+        }
+      ]
+    },
+    {
+      "id": "SM-DISCOVERY",
+      "initial_state": "UNDISCOVERED",
+      "states": [
+        {"id": "UNDISCOVERED", "entry": "探索点未点亮，地标为朱砂色", "exit": "玩家进入触发半径"},
+        {"id": "DISCOVERED", "entry": "地标变为青玉色并放大，计入发现计数并播放发现反馈", "exit": "跨会话保留；切片重开时清空"}
+      ],
+      "event_order": ["enter_radius", "notify", "settle", "restart"],
+      "transitions": [
+        {
+          "id": "TRIG-DISCOVER",
+          "from": "UNDISCOVERED",
+          "event": "玩家进入探索点触发半径",
+          "to": "DISCOVERED",
+          "effect": "NotifyDiscovery(id)，DiscoveredCount 加一",
+          "repeat_policy": "同一 id 只结算一次，重复进入不重复计数",
+          "cleanup": "锁定点位状态"
+        },
+        {
+          "id": "TRIG-DISC-RESTART",
+          "from": "DISCOVERED",
+          "event": "切片重开",
+          "to": "UNDISCOVERED",
+          "effect": "清空已发现点位记录",
+          "repeat_policy": "重开事件只执行一次",
+          "cleanup": "重置沙盒 director"
+        }
+      ]
+    },
+    {
+      "id": "SM-ROAD-EVENT",
+      "initial_state": "QUEUED",
+      "states": [
+        {"id": "QUEUED", "entry": "事件进入冷却或等待并发额度", "exit": "全局冷却结束且额度释放后激活"},
+        {"id": "ACTIVE", "entry": "预告后事件效果施加于对应路段，HUD 给出路况提示", "exit": "生效时长结束或车辆驶离路段"},
+        {"id": "RESOLVED", "entry": "效果清除，临时对象回收入池", "exit": "等待下次抽取"}
+      ],
+      "event_order": ["spawn", "announce", "activate", "resolve", "recycle"],
+      "transitions": [
+        {
+          "id": "TRIG-EVENT-ACTIVATE",
+          "from": "QUEUED",
+          "event": "全局冷却结束、并发数低于上限且车辆进入触发路段",
+          "to": "ACTIVE",
+          "effect": "在可用类型中等概率抽取一类路况并生成临时对象",
+          "repeat_policy": "并发不超过 EventConcurrentCap",
+          "cleanup": "记录事件类型、预告与生效时长"
+        },
+        {
+          "id": "TRIG-EVENT-RESOLVE",
+          "from": "ACTIVE",
+          "event": "生效时长结束或车辆驶离路段",
+          "to": "RESOLVED",
+          "effect": "撤除效果，对象回收",
+          "repeat_policy": "同一事件只结束一次",
+          "cleanup": "释放并发额度，进入类型冷却"
+        },
+        {
+          "id": "TRIG-EVENT-RECYCLE",
+          "from": "RESOLVED",
+          "event": "回收完成",
+          "to": "QUEUED",
+          "effect": "临时对象回池，可被下次抽取复用",
+          "repeat_policy": "复用不创建新资产",
+          "cleanup": "清空事件引用"
+        }
+      ]
+    },
+    {
+      "id": "SM-SAVE",
+      "initial_state": "LIVE",
+      "states": [
+        {"id": "LIVE", "entry": "切片运行中，进度在内存累积", "exit": "写入时机到达或应用退出"},
+        {"id": "SAVED", "entry": "带版本号字段写入 PlayerPrefs", "exit": "下次启动读取校验"},
+        {"id": "RESTORED", "entry": "校验通过，按存档恢复墨印、任务、探索点与调校等级", "exit": "进入运行态"}
+      ],
+      "event_order": ["write", "read", "validate", "rollback"],
+      "transitions": [
+        {
+          "id": "TRIG-SAVE-WRITE",
+          "from": "LIVE",
+          "event": "任务完成、探索点发现、调校解锁或暂停前",
+          "to": "SAVED",
+          "effect": "写入当前进度字段与存档版本号",
+          "repeat_policy": "每次写入覆盖同一份单键存档",
+          "cleanup": "清除未落盘临时标记"
+        },
+        {
+          "id": "TRIG-SAVE-LOAD",
+          "from": "SAVED",
+          "event": "启动读档且版本号匹配、解析成功",
+          "to": "RESTORED",
+          "effect": "恢复墨印、已完成任务、探索点集合与调校等级",
+          "repeat_policy": "读档一次完成",
+          "cleanup": "初始化运行态"
+        },
+        {
+          "id": "TRIG-SAVE-CORRUPT",
+          "from": "LIVE",
+          "event": "存档缺失、解析损坏或版本不匹配",
+          "to": "SAVED",
+          "effect": "丢弃旧档，写入空白全新切片状态，不阻塞进入",
+          "repeat_policy": "损坏回退只执行一次",
+          "cleanup": "清理无效存档键"
+        }
+      ],
+      "persistence": {
+        "required": true,
+        "write_trigger": "任务完成、探索点发现、调校解锁、暂停前或应用退出前写入",
+        "restore_rule": "启动时按版本号读取 PlayerPrefs，校验通过后恢复墨印、已完成任务、探索点集合与调校等级",
+        "abnormal_exit": "存档缺失、解析损坏或版本不匹配时丢弃旧档，初始化空白切片状态并允许进入",
+        "fields": ["version", "ink_seals", "vehicle_upgrade_level", "completed_missions", "discovered_ids"]
+      }
+    }
+  ],
+  "ledgers": {
+    "probability_pools": [],
+    "resources": [
+      {
+        "id": "RES-SEALS",
+        "starting": 0,
+        "allow_negative": false,
+        "transactions": [
+          {"id": "TX-M1", "order": 1, "amount": 1},
+          {"id": "TX-M2", "order": 2, "amount": 1},
+          {"id": "TX-M3", "order": 3, "amount": 1}
+        ],
+        "expected_final": 3
+      }
+    ],
+    "capacity": []
+  },
+  "tests": [
+    {
+      "id": "TEST-COURIER-NORMAL",
+      "type": "normal",
+      "rule_ids": ["RULE-COURIER"],
+      "precondition": "玩家在出生点，机关车在旁，送信委托可接取",
+      "action": "靠近取件点交互取件，驾车送到交件点",
+      "expected": "委托进入完成态，墨印入账，HUD 目标更新，奖励只结算一次",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-RECOVERY-ONFOOT",
+      "type": "normal",
+      "rule_ids": ["RULE-RECOVERY-MISSION"],
+      "precondition": "寻卷委托可接取，车辆无法进入窄巷段",
+      "action": "取卷后步行穿过窄巷到达交件点",
+      "expected": "古卷保持随身，步行段可通行，送达后结算墨印",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-RACE-ORDER",
+      "type": "boundary",
+      "rule_ids": ["RULE-RACE"],
+      "precondition": "巡山计时赛已发车，检查点顺序固定",
+      "action": "先通过后一个检查点，再回头通过前一个",
+      "expected": "错序检查点不计入进度，进度不提前完成，到终点前必须按序补齐",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-DISCOVERY-ONCE",
+      "type": "boundary",
+      "rule_ids": ["RULE-DISCOVERY", "RULE-SEAL-EARN"],
+      "precondition": "某探索点未发现",
+      "action": "进入触发半径后离开，再次进入同一半径",
+      "expected": "首次进入计入发现计数，第二次进入不重复计数，DiscoveredCount 不增加",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-EVENT-CAP",
+      "type": "boundary",
+      "rule_ids": ["RULE-EVENT"],
+      "precondition": "路况事件并发上限为 2，全局冷却进行中",
+      "action": "连续驶入多个可触发路段",
+      "expected": "并发活动事件不超过上限，超出事件留在队列，结束后回收复用",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-INPUT-EDGE",
+      "type": "boundary",
+      "rule_ids": ["RULE-INPUT"],
+      "precondition": "暂停界面打开，输入边沿已清空",
+      "action": "暂停中连点 E、R、Esc，再恢复暂停态",
+      "expected": "暂停期间不产生驾驶或交互；恢复后单帧边沿只消费一次",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-VEHICLE-WRECK",
+      "type": "recovery",
+      "rule_ids": ["RULE-VEHICLE-RECOVERY"],
+      "precondition": "车况被连续剐蹭至归零，车辆停在路旁",
+      "action": "等待自动复位",
+      "expected": "车辆移到最近安全点，车况补满，可继续驾驶",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-MISSION-TIMEOUT",
+      "type": "recovery",
+      "rule_ids": ["RULE-COURIER"],
+      "precondition": "送信委托进行中，限时即将耗尽",
+      "action": "不送达，等待超时",
+      "expected": "委托回到可接取状态，已入账墨印不回收，可重新接取",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-SAVE-CORRUPT",
+      "type": "recovery",
+      "rule_ids": ["RULE-SAVE"],
+      "precondition": "本地存档损坏或版本号不匹配",
+      "action": "启动游戏读取存档",
+      "expected": "识别损坏后丢弃旧档，回退全新切片状态，正常进入出生引导",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-RESTART",
+      "type": "normal",
+      "rule_ids": ["RULE-PAUSE-RESTART"],
+      "precondition": "已完成部分任务并持有墨印与调校",
+      "action": "在暂停页选择重开切片",
+      "expected": "任务、墨印、探索点、调校与车况全部清空，回到出生点与车辆生成点",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-TUNING-UNLOCK",
+      "type": "boundary",
+      "rule_ids": ["RULE-TUNING", "RULE-SEAL-EARN"],
+      "precondition": "累计墨印达到 L1 阈值，未达 L2 阈值",
+      "action": "完成首个任务观察升阶；再完成第二个任务观察二次升阶",
+      "expected": "达到阈值即升阶，不扣除墨印；未达阈值不升阶，等级保持不变",
+      "status": "planned"
+    },
+    {
+      "id": "TEST-ONBOARDING",
+      "type": "normal",
+      "rule_ids": ["RULE-ONBOARDING"],
+      "precondition": "全新切片启动，玩家在出生点",
+      "action": "跟随出生提示步行靠近机关车并上车",
+      "expected": "步行教学完成后上车，首个送信委托展开，提示随操作完成淡出",
+      "status": "planned"
+    }
+  ],
+  "production_risks": [
+    {
+      "id": "RISK-PERF",
+      "surface": "performance",
+      "trigger": "移动端同屏交通车、事件临时对象与描边/雾叠加导致帧率下降",
+      "impact": "Android 真机掉帧，触控跟手度与驾驶手感下降",
+      "detection": "Validate Slice 静态统计对象数；真机试玩记录 60/30 fps 自适应下的同屏峰值",
+      "mitigation": "交通车与并发事件按上限生成，事件对象回收复用，远景简化描边与雾",
+      "fallback": "帧率不足时降低同屏事件数与绘制距离，优先保证驾驶帧率",
+      "owner": "program and level_design"
+    },
+    {
+      "id": "RISK-SAVE",
+      "surface": "state_data",
+      "trigger": "PlayerPrefs 写入被打断、版本升级或存档字段缺失",
+      "impact": "进度丢失或读档后状态错乱",
+      "detection": "存档写入与读取路径回归测试，含损坏与版本不匹配用例",
+      "mitigation": "单键带版本号写入，读档先校验再恢复，字段缺失按默认值补齐",
+      "fallback": "校验失败回退空白全新切片，不阻塞进入",
+      "owner": "program and qa"
+    },
+    {
+      "id": "RISK-INPUT",
+      "surface": "ui_input",
+      "trigger": "触控双区与桌面键盘鼠标并存，边沿输入跨帧残留或暂停时误触",
+      "impact": "重复上下车、重复复位或暂停态误操作",
+      "detection": "输入边沿消费与暂停清空回归用例，覆盖连点与恢复帧",
+      "mitigation": "边沿输入每帧只消费一次，暂停时 ClearEdges，输入源统一经 InkInput",
+      "fallback": "桌面输入在无触控 UI 时仍可用，触控故障不阻断调试路径",
+      "owner": "ui and program"
+    },
+    {
+      "id": "RISK-INTEGRATION",
+      "surface": "integration_qa",
+      "trigger": "Bootstrap 接线、Instance 生命周期、空引用或重复初始化边界",
+      "impact": "模块协调失效、静态 Instance 残留或场景对象缺失",
+      "detection": "集成走查：Configure 未调用、空引用、重复初始化、暂停与重开边界",
+      "mitigation": "各模块自处理空引用与重复初始化，OnDestroy 清理静态 Instance，不禁用整个 GameObject",
+      "fallback": "主整合者先适配接口偏差，模块内部实现不改其他模块责任面",
+      "owner": "program and qa"
+    }
+  ],
+  "prototype": {
+    "required": false,
+    "path": "",
+    "ruleset_id": "",
+    "config_source": "",
+    "checks": {
+      "load": "not_run",
+      "input": "not_run",
+      "main_loop": "not_run",
+      "outcome": "not_run",
+      "restart": "not_run"
+    },
+    "journeys": []
+  },
+  "claims": [
+    {
+      "id": "CLAIM-SEALS",
+      "text": "切片 3 个任务各得 1 墨印，共 3 枚；完成 1 个任务达 L1 阈值，完成 2 个任务达 L2 满级阈值，升阶不扣墨印。",
+      "strength": "calculated",
+      "evidence_ids": ["ASSERT-SEAL-TOTAL", "ASSERT-L1-UNLOCK", "ASSERT-L2-UNLOCK"]
+    },
+    {
+      "id": "CLAIM-TUNING",
+      "text": "三档极速 62/78/95 kph，相邻档提升 16、17 kph；车况上限 100/112/125 点，满级较素车高 25 点。",
+      "strength": "calculated",
+      "evidence_ids": ["ASSERT-SPEED-L1", "ASSERT-SPEED-L2", "ASSERT-HEALTH-L2"]
+    },
+    {
+      "id": "CLAIM-RACE",
+      "text": "巡山坐标链折线约 978.6194 m，L0 极速下理论下限约 56.8231 s、常规巡航 45 kph 下约 78.2896 s，均在 150 秒时限内。",
+      "strength": "calculated",
+      "evidence_ids": ["ASSERT-RACE-L0", "ASSERT-RACE-CRUISE"]
+    },
+    {
+      "id": "CLAIM-SCOPE",
+      "text": "切片当前内容为 3 个任务、7 个探索点、1 辆机关车与约 1 km² 地图。",
+      "strength": "fact",
+      "evidence_ids": ["RULE-COURIER", "RULE-RECOVERY-MISSION", "RULE-RACE", "RULE-DISCOVERY"]
+    }
+  ]
+}
